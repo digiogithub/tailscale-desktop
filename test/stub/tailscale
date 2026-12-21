@@ -1,0 +1,24 @@
+#!/bin/sh
+# Fake tailscale CLI for tests. Logs argv to $STUB_LOG, never touches tailscaled.
+# STUB_MODE=deny  -> mutations fail with the operator permission error
+# STUB_MODE=ok    -> mutations succeed
+echo "$*" >> "${STUB_LOG:-/dev/null}"
+shift  # drop --socket=...
+case "$1" in
+  status) cat "$(dirname "$0")/../fixtures/status.json"; exit 0 ;;
+  debug) cat "$(dirname "$0")/../fixtures/prefs.json"; exit 0 ;;
+  switch)
+    if [ "$2" = "--list" ]; then
+      printf 'ID    Tailnet           Account\na1b2  example.org       alice@example.org*\nc3d4  personal.example  alice@personal.example\n'; exit 0
+    fi ;;
+  ping) echo "pong from atlas (100.64.1.2) via 203.0.113.2:41641 in 23ms"; exit 0 ;;
+  login) echo "To authenticate, visit:"; echo; echo "	https://login.example.org/a/stub123"; sleep 3; exit 0 ;;
+esac
+if [ "$STUB_MODE" = "deny" ]; then
+  echo "Access denied: prefs write access denied" >&2
+  echo "" >&2
+  echo "Use 'sudo tailscale $1'." >&2
+  echo "To not require root, use 'sudo tailscale set --operator=\$USER' once." >&2
+  exit 1
+fi
+exit 0

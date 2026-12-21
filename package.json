@@ -1,0 +1,26 @@
+{
+  "name": "tailscale-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gpuix/native": "0.11.0",
+    "@gpuix/react": "0.11.0",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=production bun src/main.tsx",
+    "dev:fake": "NODE_ENV=production TS_BACKEND=fake bun src/main.tsx",
+    "check": "bun check",
+    "test": "bun test",
+    "build": "bun compile src/main.tsx --outfile dist/tailscale-desktop",
+    "build:trim": "bun compile --trim src/main.tsx --outfile dist/tailscale-desktop-trim",
+    "smoke": "SMOKE=1 NODE_ENV=production bun src/main.tsx",
+    "smoke:bin": "SMOKE=1 ./dist/tailscale-desktop"
+  }
+}

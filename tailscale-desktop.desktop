@@ -1,11 +1,9 @@
 [Desktop Entry]
-# Template: replace @BIN@ with the absolute path of dist/tailscale-desktop,
-# then copy to ~/.local/share/applications/
 Type=Application
 Name=Tailscale
 GenericName=VPN client
 Comment=Desktop client for the local tailscaled
-Exec=@BIN@
+Exec=tailscale-desktop
 Icon=network-vpn
 Terminal=false
 Categories=Network;Utility;

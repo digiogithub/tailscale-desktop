@@ -5,6 +5,8 @@ Written in TypeScript with [GPUIX](https://gpuix.dev/) (React on Zed's GPU-rende
 GPUI, no webview) and compiled ahead-of-time to a single native executable with
 `bun compile` (Bun 1.5).
 
+> Unofficial project. Not affiliated with or endorsed by Tailscale Inc. "Tailscale" is a trademark of Tailscale Inc.
+
 ## Features
 
 - Connection state (Running / Stopped / NeedsLogin …) with Connect / Disconnect
@@ -24,16 +26,32 @@ GPUI, no webview) and compiled ahead-of-time to a single native executable with
 
 ## Install
 
-Requirements: Linux x64 with Wayland or X11, a running `tailscaled`, Bun >= 1.5 to build.
+Quick install of the latest release (Linux x64, glibc). Puts the binary in
+`~/.local/bin` and a launcher in `~/.local/share/applications`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/digiogithub/tailscale-desktop/main/install.sh | sh
+```
+
+Options: `VERSION=v0.1` for a specific release, `PREFIX=/usr/local` (run with
+`sudo sh`) for a system-wide install, and `sh -s -- --uninstall` to remove it:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/digiogithub/tailscale-desktop/main/install.sh | sh -s -- --uninstall
+```
+
+Requirements: Linux x64 with Wayland or X11 and a GPU (Vulkan), a running `tailscaled`.
+The binary is self-contained (no Bun or Node needed).
+
+### Build from source
+
+Requires Bun >= 1.5.
 
 ```sh
 bun install
-bun run build          # -> dist/tailscale-desktop (self-contained, no Bun needed)
+bun run build          # -> dist/tailscale-desktop
 ./dist/tailscale-desktop
 ```
-
-Optional launcher: edit `tailscale-desktop.desktop` (replace `@BIN@`) and copy it
-to `~/.local/share/applications/`.
 
 ## Permissions (important)
 

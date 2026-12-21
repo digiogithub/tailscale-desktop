@@ -6,6 +6,6 @@ Comment=Desktop client for the local tailscaled
 Exec=tailscale-desktop
 Icon=network-vpn
 Terminal=false
-Categories=Network;Utility;
+Categories=Network;
 Keywords=tailscale;vpn;wireguard;
 StartupWMClass=tailscale-desktop
